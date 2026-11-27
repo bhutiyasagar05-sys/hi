@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise - Smart Expense Tracker & Dashboard</title>
+    
+    
+    <link rel="stylesheet" href="style.css">
+    
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .login-wrapper {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .bg-grid-pattern {
+            background-image: radial-gradient(#10b981 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+            background-color: #f8fafc;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .tab-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .strength-0 { width: 0%; background-color: #e2e8f0; }
+        .strength-1 { width: 25%; background-color: #ef4444; }
+        .strength-2 { width: 50%; background-color: #f59e0b; }
+        .strength-3 { width: 75%; background-color: #3b82f6; }
+        .strength-4 { width: 100%; background-color: #10b981; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(1.05); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 8s ease-in-out infinite;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    
+    <div id="loginPage" class="login-wrapper min-h-screen bg-grid-pattern flex items-center justify-center p-4 md:p-8 relative overflow-x-hidden">
+        <div class="fixed top-[-10%] left-[-5%] w-96 h-96 bg-emerald-200/50 rounded-full filter blur-3xl pointer-events-none animate-pulse-slow"></div>
+        <div class="fixed bottom-[-10%] right-[-5%] w-[30rem] h-[30rem] bg-emerald-300/30 rounded-full filter blur-3xl pointer-events-none animate-pulse-slow" style="animation-delay: -4s;"></div>
+
+        <div class="w-full max-w-5xl glass-card rounded-3xl shadow-2xl shadow-emerald-950/5 overflow-hidden flex flex-col lg:flex-row min-h-[640px] relative z-10 my-auto">
+            
+            <!-- Left Side Branding -->
+            <div class="lg:w-1/2 bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 text-white p-8 lg:p-12 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div class="absolute -top-24 -left-24 w-72 h-72 bg-emerald-500/20 rounded-full filter blur-2xl"></div>
+                <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-emerald-400/20 rounded-full filter blur-2xl"></div>
+
+                <div class="relative z-10 flex items-center space-x-3">
+                    <div class="w-11 h-11 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center border border-white/20 shadow-inner">
+                        <svg class="w-6 h-6 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                            <path d="M18 12a2 2 0 0 0 0 4h4v-4z"></path>
+                            <circle cx="11" cy="13" r="2" class="fill-emerald-300/30"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl tracking-tight text-white block leading-tight">SpendWise</span>
+                        <span class="text-xs text-emerald-200 font-medium tracking-wider uppercase">Smart Wealth Hub</span>
+                    </div>
+                </div>
+
+                <div class="relative z-10 my-8 animate-float">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 shadow-xl space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-emerald-400/20 flex items-center justify-center text-emerald-300 text-xs font-bold">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-emerald-200">Monthly Savings</p>
+                                    <p class="text-lg font-bold text-white">₹50,000.00</p>
+                                </div>
+                            </div>
+                            <span class="bg-emerald-500/30 text-emerald-200 text-xs px-2.5 py-1 rounded-full font-semibold border border-emerald-400/30">+18.4%</span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs text-emerald-200/80">
+                                <span>Budget Progress</span>
+                                <span>0% Used</span>
+                            </div>
+                            <div class="w-full bg-emerald-950/60 rounded-full h-2 overflow-hidden p-0.5 border border-white/10">
+                                <div class="bg-gradient-to-r from-emerald-400 to-emerald-300 h-full rounded-full w-[25%] shadow-sm"></div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex items-center justify-between text-xs text-emerald-100">
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                Live Tracking Active
+                            </span>
+                            <span class="opacity-75">Updated just now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 space-y-2">
+                    <h2 class="text-2xl font-bold text-white leading-snug">Take complete control of your personal finances.</h2>
+                    <p class="text-sm text-emerald-200/80 font-normal leading-relaxed">
+                        Track daily expenses, set intuitive budgets, and analyze spending habits effortlessly with smart visual insights.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Side Login Form or Logged-In Navigation View -->
+            <div class="lg:w-1/2 p-6 sm:p-10 md:p-12 flex flex-col justify-between bg-white relative">
+                
+                <!-- UNLOGGED VIEW -->
+                <div id="unloggedContainer" class="w-full">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="flex items-center space-x-2 lg:hidden">
+                            <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <span class="font-bold text-slate-800 text-lg">SpendWise</span>
+                        </div>
+
+                        <button id="demoLoginBtn" type="button" class="ml-auto text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shadow-sm active:scale-95">
+                            <i class="fa-solid fa-bolt text-emerald-600"></i> Auto Demo Login
+                        </button>
+                    </div>
+
+                    <div class="w-full max-w-md mx-auto my-auto">
+                        <div class="flex bg-slate-100 p-1 rounded-xl mb-8 border border-slate-200/80">
+                            <button id="tabSignin" class="flex-1 py-2.5 text-sm font-semibold rounded-lg tab-transition bg-white text-emerald-800 shadow-sm" onclick="switchTab('signin')">
+                                Sign In
+                            </button>
+                            <button id="tabSignup" class="flex-1 py-2.5 text-sm font-semibold rounded-lg tab-transition text-slate-500 hover:text-slate-800" onclick="switchTab('signup')">
+                                Create Account
+                            </button>
+                        </div>
+
+                        <div class="mb-6">
+                            <h1 id="formTitle" class="text-2xl font-bold text-slate-900 tracking-tight">Welcome back!</h1>
+                            <p id="formSubtitle" class="text-sm text-slate-500 mt-1">Please enter your details to access your account.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 mb-6">
+                            <button type="button" onclick="simulatedSocialLogin('Google')" class="flex items-center justify-center gap-2.5 px-4 py-2.5 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 hover:border-emerald-300 transition-all shadow-sm active:scale-[0.98]">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24">
+                                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                                </svg>
+                                Google
+                            </button>
+                            <button type="button" onclick="simulatedSocialLogin('Apple')" class="flex items-center justify-center gap-2.5 px-4 py-2.5 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 hover:border-emerald-300 transition-all shadow-sm active:scale-[0.98]">
+                                <i class="fa-brands fa-apple text-base text-slate-900"></i>
+                                Apple
+                            </button>
+                        </div>
+
+                        <div class="relative my-6 flex items-center justify-center">
+                            <div class="border-t border-slate-200 w-full"></div>
+                            <span class="bg-white px-3 text-xs font-medium text-slate-400 uppercase tracking-wider absolute">or continue with email</span>
+                        </div>
+
+                        <form id="authForm" class="space-y-4" onsubmit="handleFormSubmit(event)">
+                            <div id="fullNameGroup" class="hidden">
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5" for="fullName">Full Name</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                                        <i class="fa-regular fa-user text-sm"></i>
+                                    </span>
+                                    <input type="text" id="fullName" placeholder="Jane Doe" class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50/50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-slate-800 placeholder-slate-400">
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label class="block text-xs font-semibold text-slate-700" for="email">Email Address</label>
+                                    <span id="emailValidationMsg" class="text-[11px] font-medium hidden"></span>
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                                        <i class="fa-regular fa-envelope text-sm"></i>
+                                    </span>
+                                    <input type="email" id="email" required placeholder="alex@example.com" oninput="validateEmail()" class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50/50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-slate-800 placeholder-slate-400">
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label class="block text-xs font-semibold text-slate-700" for="password">Password</label>
+                                    <a href="#" id="forgotPassLink" onclick="triggerForgotPassword(event)" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 hover:underline">Forgot password?</a>
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                                        <i class="fa-solid fa-lock text-sm"></i>
+                                    </span>
+                                    <input type="password" id="password" required placeholder="••••••••" oninput="checkPasswordStrength()" class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50/50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-slate-800 placeholder-slate-400">
+                                    <button type="button" onclick="togglePasswordVisibility('password', 'eyeIcon')" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600">
+                                        <i id="eyeIcon" class="fa-regular fa-eye text-sm"></i>
+                                    </button>
+                                </div>
+
+                                <div id="strengthMeterContainer" class="mt-2 hidden">
+                                    <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                                        <div id="strengthBar" class="h-full strength-0 transition-all duration-300"></div>
+                                    </div>
+                                    <div class="flex justify-between items-center mt-1">
+                                        <span class="text-[10px] text-slate-400">Strength:</span>
+                                        <span id="strengthText" class="text-[10px] font-semibold text-slate-500">Too weak</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="rememberGroup" class="flex items-center justify-between pt-1">
+                                <label class="flex items-center cursor-pointer select-none">
+                                    <input type="checkbox" id="rememberMe" checked class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300 transition cursor-pointer">
+                                    <span class="ml-2 text-xs font-medium text-slate-600">Remember for 30 days</span>
+                                </label>
+                            </div>
+
+                            <div id="termsGroup" class="hidden pt-1">
+                                <label class="flex items-start cursor-pointer select-none">
+                                    <input type="checkbox" id="acceptTerms" class="w-4 h-4 mt-0.5 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300 transition cursor-pointer">
+                                    <span class="ml-2 text-xs text-slate-600">I agree to the <a href="#" class="text-emerald-600 hover:underline font-semibold">Terms of Service</a> and <a href="#" class="text-emerald-600 hover:underline font-semibold">Privacy Policy</a>.</span>
+                                </label>
+                            </div>
+
+                            <button type="submit" id="submitBtn" class="w-full mt-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold text-sm rounded-xl shadow-lg shadow-emerald-600/20 hover:shadow-emerald-600/30 transition-all duration-200 flex items-center justify-center space-x-2">
+                                <span id="submitBtnText">Sign In</span>
+                                <i id="btnSpinner" class="fa-solid fa-spinner fa-spin hidden"></i>
+                                <i id="btnArrow" class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                
+                <div id="loggedInContainer" class="w-full my-auto hidden">
+                    <div class="text-center space-y-4">
+                        <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
+                            <i class="fa-solid fa-circle-user"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-900">Welcome Back!</h2>
+                        <p class="text-sm text-slate-500 max-w-sm mx-auto">You are logged into SpendWise. Select where you'd like to go next:</p>
+
+                        <div class="grid grid-cols-1 gap-3 pt-4">
+                            <a href="dasboard.html" class="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-chart-line"></i> Go to Dashboard
+                            </a>
+                            <a href="expenses.html" class="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-receipt"></i> Go to Expense Tracker
+                            </a>
+                            <button onclick="handleLogout()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition-all">
+                                Log Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8 text-xs text-slate-400">
+                    &copy; <span id="currentYear"></span> SpendWise Inc. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="successModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl transform scale-95 transition-transform duration-300">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl shadow-inner">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-1" id="modalTitle">Authenticated!</h3>
+            <p class="text-xs text-slate-500 mb-6" id="modalSubtitle">Opening your SpendWise home page...</p>
+            
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-2">
+                <div id="redirectProgress" class="bg-emerald-500 h-full w-0 transition-all duration-[1000ms] ease-out"></div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl flex items-center space-x-2 translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-emerald-400"></i>
+        <span id="toastMessage">Notification message</span>
+    </div>
+
+    <script>
+        let currentMode = 'signin';
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        document.addEventListener('DOMContentLoaded', checkLoginStatus);
+
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('spendwise_logged_in') === 'true';
+            if (isLoggedIn) {
+                document.getElementById('unloggedContainer').classList.add('hidden');
+                document.getElementById('loggedInContainer').classList.remove('hidden');
+            } else {
+                document.getElementById('unloggedContainer').classList.remove('hidden');
+                document.getElementById('loggedInContainer').classList.add('hidden');
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('spendwise_logged_in');
+            showToast('Logged out successfully', 'fa-circle-check');
+            checkLoginStatus();
+        }
+
+        function switchTab(mode) {
+            currentMode = mode;
+            const tabSignin = document.getElementById('tabSignin');
+            const tabSignup = document.getElementById('tabSignup');
+            const fullNameGroup = document.getElementById('fullNameGroup');
+            const fullNameInput = document.getElementById('fullName');
+            const strengthMeterContainer = document.getElementById('strengthMeterContainer');
+            const rememberGroup = document.getElementById('rememberGroup');
+            const termsGroup = document.getElementById('termsGroup');
+            const forgotPassLink = document.getElementById('forgotPassLink');
+            const formTitle = document.getElementById('formTitle');
+            const formSubtitle = document.getElementById('formSubtitle');
+            const submitBtnText = document.getElementById('submitBtnText');
+
+            if (mode === 'signin') {
+                tabSignin.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg tab-transition bg-white text-emerald-800 shadow-sm";
+                tabSignup.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg tab-transition text-slate-500 hover:text-slate-800";
+                
+                formTitle.textContent = "Welcome back!";
+                formSubtitle.textContent = "Please enter your details to access your account.";
+                submitBtnText.textContent = "Sign In";
+
+                fullNameGroup.classList.add('hidden');
+                fullNameInput.removeAttribute('required');
+                strengthMeterContainer.classList.add('hidden');
+                rememberGroup.classList.remove('hidden');
+                termsGroup.classList.add('hidden');
+                forgotPassLink.classList.remove('hidden');
+            } else {
+                tabSignup.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg tab-transition bg-white text-emerald-800 shadow-sm";
+                tabSignin.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg tab-transition text-slate-500 hover:text-slate-800";
+
+                formTitle.textContent = "Create an Account";
+                formSubtitle.textContent = "Start tracking your expenses effortlessly in minutes.";
+                submitBtnText.textContent = "Create Account";
+
+                fullNameGroup.classList.remove('hidden');
+                fullNameInput.setAttribute('required', 'true');
+                strengthMeterContainer.classList.remove('hidden');
+                rememberGroup.classList.add('hidden');
+                termsGroup.classList.remove('hidden');
+                forgotPassLink.classList.add('hidden');
+            }
+        }
+
+        function togglePasswordVisibility(inputId, eyeIconId) {
+            const input = document.getElementById(inputId);
+            const eyeIcon = document.getElementById(eyeIconId);
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        }
+
+        function validateEmail() {
+            const emailInput = document.getElementById('email');
+            const emailMsg = document.getElementById('emailValidationMsg');
+            const emailValue = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (emailValue === '') {
+                emailMsg.classList.add('hidden');
+                emailInput.classList.remove('border-red-400', 'border-emerald-500');
+                return false;
+            }
+
+            if (emailRegex.test(emailValue)) {
+                emailMsg.textContent = 'Valid Email';
+                emailMsg.className = 'text-[11px] font-medium text-emerald-600';
+                emailInput.classList.remove('border-red-400');
+                emailInput.classList.add('border-emerald-500');
+                return true;
+            } else {
+                emailMsg.textContent = 'Invalid Email format';
+                emailMsg.className = 'text-[11px] font-medium text-red-500';
+                emailInput.classList.remove('border-emerald-500');
+                emailInput.classList.add('border-red-400');
+                return false;
+            }
+        }
+
+        function checkPasswordStrength() {
+            if (currentMode !== 'signup') return;
+
+            const password = document.getElementById('password').value;
+            const bar = document.getElementById('strengthBar');
+            const text = document.getElementById('strengthText');
+
+            let score = 0;
+            if (!password) {
+                bar.className = 'h-full strength-0 transition-all duration-300';
+                text.textContent = 'Too weak';
+                text.className = 'text-[10px] font-semibold text-slate-400';
+                return;
+            }
+
+            if (password.length >= 6) score++;
+            if (password.length >= 10) score++;
+            if (/[A-Z]/.test(password) && /[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+
+            switch (score) {
+                case 1:
+                    bar.className = 'h-full strength-1 transition-all duration-300';
+                    text.textContent = 'Weak';
+                    text.className = 'text-[10px] font-semibold text-red-500';
+                    break;
+                case 2:
+                    bar.className = 'h-full strength-2 transition-all duration-300';
+                    text.textContent = 'Fair';
+                    text.className = 'text-[10px] font-semibold text-amber-500';
+                    break;
+                case 3:
+                    bar.className = 'h-full strength-3 transition-all duration-300';
+                    text.textContent = 'Good';
+                    text.className = 'text-[10px] font-semibold text-blue-500';
+                    break;
+                case 4:
+                    bar.className = 'h-full strength-4 transition-all duration-300';
+                    text.textContent = 'Strong';
+                    text.className = 'text-[10px] font-semibold text-emerald-600';
+                    break;
+                default:
+                    bar.className = 'h-full strength-0 transition-all duration-300';
+                    text.textContent = 'Too weak';
+                    text.className = 'text-[10px] font-semibold text-slate-400';
+            }
+        }
+
+        document.getElementById('demoLoginBtn').addEventListener('click', function () {
+            switchTab('signin');
+            const emailInput = document.getElementById('email');
+            const passInput = document.getElementById('password');
+
+            emailInput.value = 'demo.user@spendwise.app';
+            passInput.value = 'DemoSecret123!';
+            
+            validateEmail();
+            showToast('Demo credentials populated!', 'fa-circle-check');
+        });
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const btnSpinner = document.getElementById('btnSpinner');
+            const btnArrow = document.getElementById('btnArrow');
+            const submitBtnText = document.getElementById('submitBtnText');
+
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+            btnSpinner.classList.remove('hidden');
+            btnArrow.classList.add('hidden');
+            submitBtnText.textContent = currentMode === 'signin' ? 'Authenticating...' : 'Creating Account...';
+
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+                btnSpinner.classList.add('hidden');
+                btnArrow.classList.remove('hidden');
+                
+                localStorage.setItem('spendwise_logged_in', 'true');
+
+                if (currentMode === 'signin') {
+                    submitBtnText.textContent = 'Sign In';
+                    showSuccessModal("Welcome Back!", "Logged in successfully!");
+                } else {
+                    submitBtnText.textContent = 'Create Account';
+                    showSuccessModal("Account Created!", "Logged in successfully!");
+                }
+            }, 800);
+        }
+
+        function showSuccessModal(title, subtitle) {
+            const modal = document.getElementById('successModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalSubtitle = document.getElementById('modalSubtitle');
+            const redirectProgress = document.getElementById('redirectProgress');
+
+            modalTitle.textContent = title;
+            modalSubtitle.textContent = subtitle;
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                redirectProgress.style.width = '100%';
+            }, 50);
+
+            setTimeout(() => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    redirectProgress.style.width = '0%';
+                    checkLoginStatus();
+                }, 200);
+            }, 1000);
+        }
+
+        function simulatedSocialLogin(provider) {
+            showToast(`Connecting with ${provider}...`, 'fa-spinner');
+            setTimeout(() => {
+                localStorage.setItem('spendwise_logged_in', 'true');
+                showSuccessModal(`Logged in via ${provider}`, "Logged in successfully!");
+            }, 800);
+        }
+
+        function triggerForgotPassword(e) {
+            e.preventDefault();
+            const emailValue = document.getElementById('email').value.trim();
+            if (!emailValue) {
+                showToast('Please type your email above first.', 'fa-circle-exclamation');
+                document.getElementById('email').focus();
+            } else {
+                showToast(`Reset code sent to ${emailValue}`, 'fa-paper-plane');
+            }
+        }
+
+        function showToast(msg, iconClass) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMessage.textContent = msg;
+            toastIcon.className = `fa-solid ${iconClass} text-emerald-400`;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
